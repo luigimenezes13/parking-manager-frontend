@@ -6,17 +6,14 @@ import { Skeleton } from '@/ui/skeleton';
 import { FacilityInfoCard } from '@/features/home/facility-info-card';
 import { StatsCards } from '@/features/home/stats-cards';
 import { useOccupancy } from '@/features/home/hooks/use-occupancy';
+import { useDaySummary } from '@/features/home/hooks/use-day-summary';
 
 export function HomeScreen() {
   const { data, isLoading, isError } = useOccupancy();
+  const summary = useDaySummary();
 
   if (isLoading) return <HomeSkeleton />;
   if (isError || !data) return <HomeError />;
-
-  const occupancyRate =
-    data.occupancy.totalSpots === 0
-      ? 0
-      : Math.round((data.occupancy.occupiedSpots / data.occupancy.totalSpots) * 100);
 
   return (
     <div className="flex flex-col gap-4">
@@ -46,16 +43,19 @@ export function HomeScreen() {
             </div>
             <div>
               <h3 className="text-sm font-semibold text-[var(--color-text-primary)]">
-                Pico de ocupação às 14:00
+                Resumo de hoje
               </h3>
               <p className="text-xs text-[var(--color-text-tertiary)]">
-                Histórico baseado nas últimas 24 horas
+                Movimentação registrada hoje
               </p>
             </div>
           </div>
 
-          <div className="relative h-20 overflow-hidden rounded-lg bg-[var(--color-surface-secondary)] p-2">
-            <SparklineMock rate={occupancyRate} />
+          <div className="grid grid-cols-4 gap-2">
+            <DaySummaryStat label="Entradas" value={summary.data?.entries} />
+            <DaySummaryStat label="Saídas" value={summary.data?.exits} />
+            <DaySummaryStat label="Ocupações" value={summary.data?.spotsOccupied} />
+            <DaySummaryStat label="Liberações" value={summary.data?.spotsReleased} />
           </div>
 
           <Link
@@ -71,25 +71,14 @@ export function HomeScreen() {
   );
 }
 
-function SparklineMock({ rate }: { rate: number }) {
-  const points = Array.from({ length: 16 }, (_, i) => {
-    const phase = i / 15;
-    const noise = Math.sin(phase * 6.28) * 8;
-    const base = 32 + (rate / 100) * 28 + noise;
-    return `${(phase * 100).toFixed(0)},${(70 - base).toFixed(1)}`;
-  }).join(' ');
-
+function DaySummaryStat({ label, value }: { label: string; value: number | undefined }) {
   return (
-    <svg viewBox="0 0 100 70" preserveAspectRatio="none" className="h-full w-full">
-      <defs>
-        <linearGradient id="sparkline-fill" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stopColor="var(--color-primary)" stopOpacity="0.35" />
-          <stop offset="100%" stopColor="var(--color-primary)" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      <polyline points={points} fill="none" stroke="var(--color-primary)" strokeWidth="1.5" />
-      <polygon points={`0,70 ${points} 100,70`} fill="url(#sparkline-fill)" />
-    </svg>
+    <div className="flex flex-col items-center gap-0.5 rounded-lg bg-[var(--color-surface-secondary)] px-2 py-3">
+      <span className="text-lg font-semibold text-[var(--color-text-primary)]">
+        {value ?? '—'}
+      </span>
+      <span className="text-[11px] font-medium text-[var(--color-text-tertiary)]">{label}</span>
+    </div>
   );
 }
 

@@ -86,7 +86,7 @@ function SectionPill({
       className={cn(
         'flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors active:scale-95',
         active
-          ? 'border-[var(--color-primary)] bg-[var(--color-primary)] text-white shadow-v4'
+          ? 'border-[var(--color-primary)] bg-[var(--color-primary)] text-white shadow-brand'
           : 'border-[var(--color-border)] bg-white text-[var(--color-text-secondary)] hover:bg-[var(--color-surface-secondary)]',
       )}
     >

@@ -54,7 +54,7 @@
   --radius-lg: 0.75rem;
   --radius-xl: 1rem;
 
-  --shadow-v4: 0 4px 6px -1px rgba(236, 44, 52, 0.12), 0 2px 4px -2px rgba(236, 44, 52, 0.08);
+  --shadow-brand: 0 4px 6px -1px rgba(236, 44, 52, 0.12), 0 2px 4px -2px rgba(236, 44, 52, 0.08);
 }
 
 @layer base {
@@ -104,52 +104,52 @@
   }
 }
 
-@keyframes v4-fade-in {
+@keyframes brand-fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
 }
-@keyframes v4-fade-out {
+@keyframes brand-fade-out {
   from { opacity: 1; }
   to { opacity: 0; }
 }
-@keyframes v4-slide-in-bottom {
+@keyframes brand-slide-in-bottom {
   from { transform: translateY(100%); }
   to { transform: translateY(0); }
 }
-@keyframes v4-slide-out-bottom {
+@keyframes brand-slide-out-bottom {
   from { transform: translateY(0); }
   to { transform: translateY(100%); }
 }
-@keyframes v4-slide-in-right {
+@keyframes brand-slide-in-right {
   from { transform: translateX(100%); }
   to { transform: translateX(0); }
 }
-@keyframes v4-slide-out-right {
+@keyframes brand-slide-out-right {
   from { transform: translateX(0); }
   to { transform: translateX(100%); }
 }
 
 [data-state="open"][data-radix-dialog-overlay] {
-  animation: v4-fade-in 180ms ease-out;
+  animation: brand-fade-in 180ms ease-out;
 }
 [data-state="closed"][data-radix-dialog-overlay] {
-  animation: v4-fade-out 180ms ease-out;
+  animation: brand-fade-out 180ms ease-out;
 }
 [data-state="open"][data-side="bottom"][role="dialog"],
 [data-state="open"][role="dialog"][data-radix-dialog-content][data-side="bottom"] {
-  animation: v4-slide-in-bottom 240ms cubic-bezier(0.32, 0.72, 0, 1);
+  animation: brand-slide-in-bottom 240ms cubic-bezier(0.32, 0.72, 0, 1);
 }
 [data-state="closed"][data-side="bottom"][role="dialog"],
 [data-state="closed"][role="dialog"][data-radix-dialog-content][data-side="bottom"] {
-  animation: v4-slide-out-bottom 200ms cubic-bezier(0.32, 0.72, 0, 1);
+  animation: brand-slide-out-bottom 200ms cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 @layer utilities {
-  .bg-gradient-v4 {
+  .bg-gradient-brand {
     background-image: linear-gradient(135deg, #ec2c34 0%, #be1a22 100%);
   }
-  .shadow-v4 {
-    box-shadow: var(--shadow-v4);
+  .shadow-brand {
+    box-shadow: var(--shadow-brand);
   }
   .text-shadow-soft {
     text-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);

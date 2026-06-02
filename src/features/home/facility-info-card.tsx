@@ -13,7 +13,7 @@ interface FacilityInfoCardProps {
 export function FacilityInfoCard({ name, address, totalCapacity }: FacilityInfoCardProps) {
   return (
     <Card className="overflow-hidden">
-      <div className="relative bg-gradient-v4 px-5 py-6 text-white">
+      <div className="relative bg-gradient-brand px-5 py-6 text-white">
         <div className="absolute inset-0 grid-bg opacity-15" aria-hidden />
         <div className="relative flex items-start justify-between gap-3">
           <div>
@@ -31,7 +31,7 @@ export function FacilityInfoCard({ name, address, totalCapacity }: FacilityInfoC
           </div>
           <Badge variant="outline" className="border-white/40 bg-white/10 text-white">
             <Building2 className="h-3 w-3" />
-            V4
+            Parking Manager
           </Badge>
         </div>
       </div>

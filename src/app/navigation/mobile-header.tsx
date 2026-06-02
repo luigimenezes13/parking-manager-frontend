@@ -19,14 +19,14 @@ export function MobileHeader() {
       <div className="mx-auto flex h-16 max-w-3xl items-center gap-3 px-4">
         <div className="flex items-center gap-2.5">
           <div
-            className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-v4 text-sm font-bold tracking-tight text-white shadow-v4"
+            className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-brand text-sm font-bold tracking-tight text-white shadow-brand"
             aria-hidden
           >
-            V4
+            PM
           </div>
           <div className="flex flex-col leading-tight">
             <span className="text-xs font-medium uppercase tracking-wider text-[var(--color-text-tertiary)]">
-              V4 Parking
+              Parking Manager
             </span>
             <span className="text-sm font-semibold text-[var(--color-text-primary)]">
               {label}
