@@ -1,4 +1,4 @@
-import { Bell, MoreVertical } from 'lucide-react';
+import { Bell, Car, MoreVertical } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 
 import { Button } from '@/ui/button';
@@ -19,10 +19,10 @@ export function MobileHeader() {
       <div className="mx-auto flex h-16 max-w-3xl items-center gap-3 px-4">
         <div className="flex items-center gap-2.5">
           <div
-            className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-brand text-sm font-bold tracking-tight text-white shadow-brand"
+            className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-brand text-white shadow-brand"
             aria-hidden
           >
-            PM
+            <Car className="h-5 w-5" strokeWidth={2.25} />
           </div>
           <div className="flex flex-col leading-tight">
             <span className="text-xs font-medium uppercase tracking-wider text-[var(--color-text-tertiary)]">
