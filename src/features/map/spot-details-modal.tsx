@@ -1,5 +1,13 @@
 import { useState } from 'react';
-import { Calendar, Car, ClipboardList, Clock4, KeyRound, ParkingCircle } from 'lucide-react';
+import {
+  Calendar,
+  Car,
+  ClipboardList,
+  Clock4,
+  KeyRound,
+  ParkingCircle,
+  UserRound,
+} from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
@@ -68,6 +76,11 @@ function SpotBody({ spot, onClose }: { spot: ParkingLotMapSpot; onClose: () => v
     navigate(`/activity?spotId=${spot.id}&spotCode=${encodeURIComponent(spot.code)}`);
   };
 
+  const goToDriverAssignment = () => {
+    onClose();
+    navigate('/drivers');
+  };
+
   return (
     <div className="flex flex-col gap-5">
       <SheetHeader>
@@ -93,6 +106,28 @@ function SpotBody({ spot, onClose }: { spot: ParkingLotMapSpot; onClose: () => v
             <DataRow label="Placa" value={session.vehicleLicensePlate ?? '—'} mono />
             <DataRow label="Modelo" value={session.vehicleModel ?? 'Não informado'} />
             <DataRow label="Cor" value={session.vehicleColor ?? 'Não informada'} />
+          </Section>
+
+          <Section title="Motorista" icon={UserRound}>
+            {session.driverName ? (
+              <>
+                <DataRow label="Nome" value={session.driverName} />
+                <DataRow label="Telefone" value={session.driverPhone ?? 'Não informado'} />
+              </>
+            ) : (
+              <div className="flex items-center justify-between gap-2 text-sm">
+                <span className="text-[var(--color-text-tertiary)]">
+                  Veículo sem motorista cadastrado
+                </span>
+                <button
+                  type="button"
+                  onClick={goToDriverAssignment}
+                  className="shrink-0 text-[13px] font-semibold text-[var(--color-primary)] hover:underline"
+                >
+                  Atribuir
+                </button>
+              </div>
+            )}
           </Section>
 
           <Section title="Sessão" icon={Clock4}>

@@ -7,6 +7,9 @@ export interface ParkingLotMapActiveSession {
   vehicleLicensePlate: string | null;
   vehicleModel: string | null;
   vehicleColor: string | null;
+  driverId: string | null;
+  driverName: string | null;
+  driverPhone: string | null;
   entryAt: string;
   durationMinutes: number;
 }

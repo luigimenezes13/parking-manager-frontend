@@ -160,7 +160,7 @@ function SpotRow({
         </div>
         <span className="truncate text-xs text-[var(--color-text-tertiary)]">
           {occupied
-            ? `${spot.activeSession?.vehicleModel ?? 'Modelo'} • desde ${
+            ? `${spot.activeSession?.driverName ?? 'Sem motorista'} • desde ${
                 spot.activeSession ? formatTime(spot.activeSession.entryAt) : '--'
               }`
             : `Tipo ${humanizeType(spot.spotType)}${spot.isCovered ? ' • Coberta' : ''}`}
