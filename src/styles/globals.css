@@ -10,7 +10,8 @@
   --color-popover: #ffffff;
   --color-popover-foreground: #0f172a;
 
-  --color-primary: #ec2c34;
+  /* Marca: o azul da faixa da placa Mercosul — o objeto que o sistema lê. */
+  --color-primary: #0b4ea2;
   --color-primary-foreground: #ffffff;
 
   --color-secondary: #f1f5f9;
@@ -19,15 +20,15 @@
   --color-muted: #f1f5f9;
   --color-muted-foreground: #64748b;
 
-  --color-accent: #fef2f2;
-  --color-accent-foreground: #ec2c34;
+  --color-accent: #eaf1fb;
+  --color-accent-foreground: #0b4ea2;
 
-  --color-destructive: #ec2c34;
+  --color-destructive: #a83a35;
   --color-destructive-foreground: #ffffff;
 
   --color-border: #e2e8f0;
   --color-input: #e2e8f0;
-  --color-ring: #ec2c34;
+  --color-ring: #0b4ea2;
 
   --color-surface-primary: #ffffff;
   --color-surface-secondary: #f8fafc;
@@ -38,23 +39,23 @@
   --color-text-tertiary: #64748b;
   --color-text-quaternary: #94a3b8;
 
-  --color-status-available: #059669;
-  --color-status-available-soft: #d1fae5;
-  --color-status-occupied: #ec2c34;
-  --color-status-occupied-soft: #fee2e2;
-  --color-status-maintenance: #d97706;
-  --color-status-maintenance-soft: #fef3c7;
-  --color-status-offline: #64748b;
+  --color-status-available: #0b7350;
+  --color-status-available-soft: #dcf2e7;
+  --color-status-occupied: #a83a35;
+  --color-status-occupied-soft: #f9e6e4;
+  --color-status-maintenance: #946012;
+  --color-status-maintenance-soft: #fbf0d9;
+  --color-status-offline: #556374;
   --color-status-offline-soft: #e2e8f0;
-  --color-status-reserved: #6366f1;
-  --color-status-reserved-soft: #e0e7ff;
+  --color-status-reserved: #6a4bc4;
+  --color-status-reserved-soft: #e9e3fa;
 
   --radius-sm: 0.5rem;
   --radius-md: 0.625rem;
   --radius-lg: 0.75rem;
   --radius-xl: 1rem;
 
-  --shadow-brand: 0 4px 6px -1px rgba(236, 44, 52, 0.12), 0 2px 4px -2px rgba(236, 44, 52, 0.08);
+  --shadow-brand: 0 4px 6px -1px rgba(11, 78, 162, 0.14), 0 2px 4px -2px rgba(11, 78, 162, 0.10);
 }
 
 @layer base {
@@ -146,7 +147,7 @@
 
 @layer utilities {
   .bg-gradient-brand {
-    background-image: linear-gradient(135deg, #ec2c34 0%, #be1a22 100%);
+    background-image: linear-gradient(135deg, #0b4ea2 0%, #06316b 100%);
   }
   .shadow-brand {
     box-shadow: var(--shadow-brand);
