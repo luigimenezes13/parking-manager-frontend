@@ -9,7 +9,7 @@ import { Skeleton } from '@/ui/skeleton';
 import { ParkingFloorPlan } from '@/features/map/parking-floor-plan';
 import { MobileParkingGrid } from '@/features/map/mobile-parking-grid';
 import { ParkingGrid } from '@/features/map/parking-grid';
-import { SpotDetailsModal } from '@/features/map/spot-details-modal';
+import { SpotDetailsPopover } from '@/features/map/spot-details-popover';
 import { ViewModeToggle, type ViewMode } from '@/features/map/view-mode-toggle';
 import { useParkingMap } from '@/features/map/hooks/use-parking-map';
 import { filterSpots } from '@/lib/search';
@@ -19,7 +19,8 @@ export function MapScreen() {
   const [search, setSearch] = useState('');
   const [viewMode, setViewMode] = useState<ViewMode>('map');
   const [selectedSpot, setSelectedSpot] = useState<ParkingLotMapSpot | null>(null);
-  const [modalOpen, setModalOpen] = useState(false);
+  const [anchor, setAnchor] = useState<HTMLElement | SVGElement | null>(null);
+  const [panelOpen, setPanelOpen] = useState(false);
 
   const firstFloor = data?.floors[0];
   const highlightCodes = useMemo(() => {
@@ -31,9 +32,10 @@ export function MapScreen() {
   if (isLoading) return <MapSkeleton />;
   if (isError || !data || !firstFloor) return <MapError />;
 
-  const handleSelect = (spot: ParkingLotMapSpot) => {
+  const handleSelect = (spot: ParkingLotMapSpot, spotAnchor: HTMLElement | SVGElement) => {
     setSelectedSpot(spot);
-    setModalOpen(true);
+    setAnchor(spotAnchor);
+    setPanelOpen(true);
   };
 
   return (
@@ -85,7 +87,12 @@ export function MapScreen() {
 
       <Legend />
 
-      <SpotDetailsModal spot={selectedSpot} open={modalOpen} onOpenChange={setModalOpen} />
+      <SpotDetailsPopover
+        spot={selectedSpot}
+        anchor={anchor}
+        open={panelOpen}
+        onOpenChange={setPanelOpen}
+      />
     </div>
   );
 }

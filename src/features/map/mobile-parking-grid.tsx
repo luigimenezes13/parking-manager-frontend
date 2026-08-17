@@ -10,7 +10,7 @@ interface MobileParkingGridProps {
   floor: ParkingLotMapFloor;
   selectedSpotId: string | null;
   highlightCodes?: ReadonlySet<string>;
-  onSelectSpot: (spot: ParkingLotMapSpot) => void;
+  onSelectSpot: (spot: ParkingLotMapSpot, anchor: HTMLElement | SVGElement) => void;
 }
 
 const SECTIONS = ['A', 'B', 'C', 'D'];
@@ -59,7 +59,7 @@ export function MobileParkingGrid({
               spot={spot}
               selected={selectedSpotId === spot.id}
               highlighted={highlightCodes?.has(spot.code) ?? false}
-              onSelect={() => onSelectSpot(spot)}
+              onSelect={(anchor) => onSelectSpot(spot, anchor)}
             />
           </li>
         ))}
@@ -112,7 +112,7 @@ function SpotRow({
   spot: ParkingLotMapSpot;
   selected: boolean;
   highlighted: boolean;
-  onSelect: () => void;
+  onSelect: (anchor: HTMLElement) => void;
 }) {
   const occupied = spot.status === 'OCCUPIED';
   const reserved = spot.status === 'RESERVED';
@@ -125,7 +125,7 @@ function SpotRow({
   return (
     <button
       type="button"
-      onClick={onSelect}
+      onClick={(event) => onSelect(event.currentTarget)}
       aria-pressed={selected}
       className={cn(
         'flex w-full items-center gap-3 rounded-lg border border-[var(--color-border)] bg-white px-3 py-3 text-left transition-all active:scale-[0.99] hover:shadow-sm',

@@ -1,6 +1,10 @@
 import type { Driver } from '@/domain/driver';
-import type { DriverGateway, RegisterDriverInput } from '@/infra/gateways/driver-gateway';
-import { apiGet, apiPost } from '@/infra/http/api-client';
+import type {
+  DriverGateway,
+  RegisterDriverInput,
+  UpdateDriverInfoInput,
+} from '@/infra/gateways/driver-gateway';
+import { apiGet, apiPatch, apiPost } from '@/infra/http/api-client';
 
 export class HttpDriverGateway implements DriverGateway {
   list(): Promise<Driver[]> {
@@ -10,6 +14,14 @@ export class HttpDriverGateway implements DriverGateway {
   register(input: RegisterDriverInput): Promise<{ id: string }> {
     return apiPost<{ id: string }>('/drivers', {
       cnh: input.cnh,
+      name: input.name,
+      email: input.email,
+      phone: input.phone,
+    });
+  }
+
+  updateInfo(input: UpdateDriverInfoInput): Promise<Driver> {
+    return apiPatch<Driver>(`/drivers/${input.driverId}`, {
       name: input.name,
       email: input.email,
       phone: input.phone,

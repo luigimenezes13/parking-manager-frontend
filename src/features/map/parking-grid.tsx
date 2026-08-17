@@ -7,7 +7,7 @@ interface ParkingGridProps {
   floor: ParkingLotMapFloor;
   selectedSpotId: string | null;
   highlightCodes?: ReadonlySet<string>;
-  onSelectSpot: (spot: ParkingLotMapSpot) => void;
+  onSelectSpot: (spot: ParkingLotMapSpot, anchor: HTMLElement | SVGElement) => void;
 }
 
 export function ParkingGrid({ floor, selectedSpotId, highlightCodes, onSelectSpot }: ParkingGridProps) {
@@ -23,7 +23,7 @@ export function ParkingGrid({ floor, selectedSpotId, highlightCodes, onSelectSpo
               spot={spot}
               selected={selectedSpotId === spot.id}
               highlighted={highlightCodes?.has(spot.code) ?? false}
-              onSelect={() => onSelectSpot(spot)}
+              onSelect={(anchor) => onSelectSpot(spot, anchor)}
             />
           </li>
         ))}
@@ -36,7 +36,7 @@ interface SpotCellProps {
   spot: ParkingLotMapSpot;
   selected: boolean;
   highlighted: boolean;
-  onSelect: () => void;
+  onSelect: (anchor: HTMLElement) => void;
 }
 
 function SpotCell({ spot, selected, highlighted, onSelect }: SpotCellProps) {
@@ -45,7 +45,7 @@ function SpotCell({ spot, selected, highlighted, onSelect }: SpotCellProps) {
   return (
     <button
       type="button"
-      onClick={onSelect}
+      onClick={(event) => onSelect(event.currentTarget)}
       className={cn(
         'group flex aspect-[3/4] w-full flex-col items-center justify-between rounded-lg border px-1 py-2 text-xs font-medium transition-all active:scale-[0.97]',
         occupied

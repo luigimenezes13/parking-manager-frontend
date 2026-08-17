@@ -1,5 +1,9 @@
 import type { Vehicle } from '@/domain/vehicle';
-import type { AssignVehicleOwnerInput, VehicleGateway } from '@/infra/gateways/vehicle-gateway';
+import type {
+  AssignVehicleOwnerInput,
+  UpdateVehicleAppearanceInput,
+  VehicleGateway,
+} from '@/infra/gateways/vehicle-gateway';
 import { apiGet, apiPatch } from '@/infra/http/api-client';
 
 export class HttpVehicleGateway implements VehicleGateway {
@@ -10,6 +14,14 @@ export class HttpVehicleGateway implements VehicleGateway {
   assignOwner(input: AssignVehicleOwnerInput): Promise<Vehicle> {
     return apiPatch<Vehicle>(`/vehicles/${input.vehicleId}/owner`, {
       newDriverId: input.driverId,
+    });
+  }
+
+  updateAppearance(input: UpdateVehicleAppearanceInput): Promise<Vehicle> {
+    return apiPatch<Vehicle>(`/vehicles/${input.vehicleId}/appearance`, {
+      brand: input.brand,
+      model: input.model,
+      color: input.color,
     });
   }
 }

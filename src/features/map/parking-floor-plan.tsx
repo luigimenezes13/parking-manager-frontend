@@ -8,7 +8,7 @@ import { cn } from '@/ui/utils';
 interface ParkingFloorPlanProps {
   floor: ParkingLotMapFloor;
   selectedSpotId: string | null;
-  onSelectSpot: (spot: ParkingLotMapSpot) => void;
+  onSelectSpot: (spot: ParkingLotMapSpot, anchor: HTMLElement | SVGElement) => void;
   highlightCodes?: ReadonlySet<string>;
 }
 
@@ -196,7 +196,7 @@ export function ParkingFloorPlan({
                         y={y}
                         selected={selectedSpotId === spot.id}
                         highlighted={highlightCodes?.has(spot.code) ?? false}
-                        onSelect={() => onSelectSpot(spot)}
+                        onSelect={(anchor) => onSelectSpot(spot, anchor)}
                       />
                     );
                   })}
@@ -224,7 +224,7 @@ interface SpotShapeProps {
   y: number;
   selected: boolean;
   highlighted: boolean;
-  onSelect: () => void;
+  onSelect: (anchor: SVGElement) => void;
 }
 
 function SpotShape({ spot, x, y, selected, highlighted, onSelect }: SpotShapeProps) {
@@ -246,7 +246,7 @@ function SpotShape({ spot, x, y, selected, highlighted, onSelect }: SpotShapePro
       transform={`translate(${x}, ${y})`}
       onClick={(event) => {
         event.stopPropagation();
-        onSelect();
+        onSelect(event.currentTarget);
       }}
       className={cn(
         'cursor-pointer transition-opacity',
