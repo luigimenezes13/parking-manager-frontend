@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 
 import { Card, CardContent } from '@/ui/card';
 import { Skeleton } from '@/ui/skeleton';
-import { DriverForm } from '@/features/drivers/driver-form';
+import { AddDriverModal } from '@/features/drivers/add-driver-modal';
 import { UnassignedVehicleList } from '@/features/drivers/unassigned-vehicle-list';
 import { useDrivers, useVehicles } from '@/features/drivers/hooks/use-drivers';
 
@@ -21,6 +21,13 @@ export function DriversScreen() {
 
   return (
     <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <p className="px-1 text-xs text-[var(--color-text-tertiary)]">
+          {driversQuery.data?.length ?? 0} motoristas cadastrados
+        </p>
+        <AddDriverModal onRegistered={setLastRegisteredDriverId} />
+      </div>
+
       <Section
         title="Veículos aguardando motorista"
         hint={`${unassignedVehicles.length} sem atribuição`}
@@ -42,10 +49,6 @@ export function DriversScreen() {
             preselectedDriverId={lastRegisteredDriverId}
           />
         )}
-      </Section>
-
-      <Section title="Cadastrar motorista" hint={`${driversQuery.data?.length ?? 0} cadastrados`}>
-        <DriverForm onRegistered={setLastRegisteredDriverId} />
       </Section>
     </div>
   );
