@@ -1,0 +1,74 @@
+import { useMemo, useState } from 'react';
+
+import { Card, CardContent } from '@/ui/card';
+import { Skeleton } from '@/ui/skeleton';
+import { DriverForm } from '@/features/drivers/driver-form';
+import { UnassignedVehicleList } from '@/features/drivers/unassigned-vehicle-list';
+import { useDrivers, useVehicles } from '@/features/drivers/hooks/use-drivers';
+
+export function DriversScreen() {
+  const driversQuery = useDrivers();
+  const vehiclesQuery = useVehicles();
+  const [lastRegisteredDriverId, setLastRegisteredDriverId] = useState<string | null>(null);
+
+  const unassignedVehicles = useMemo(
+    () => (vehiclesQuery.data ?? []).filter((vehicle) => vehicle.driverId === null),
+    [vehiclesQuery.data],
+  );
+
+  const loading = driversQuery.isLoading || vehiclesQuery.isLoading;
+  const failed = driversQuery.isError || vehiclesQuery.isError;
+
+  return (
+    <div className="flex flex-col gap-4">
+      <Section
+        title="Veículos aguardando motorista"
+        hint={`${unassignedVehicles.length} sem atribuição`}
+      >
+        {loading ? (
+          <Skeleton className="h-24 w-full rounded-xl" />
+        ) : failed ? (
+          <Card>
+            <CardContent className="py-10 text-center">
+              <h2 className="text-base font-semibold text-[var(--color-text-primary)]">
+                Não foi possível carregar veículos e motoristas
+              </h2>
+            </CardContent>
+          </Card>
+        ) : (
+          <UnassignedVehicleList
+            vehicles={unassignedVehicles}
+            drivers={driversQuery.data ?? []}
+            preselectedDriverId={lastRegisteredDriverId}
+          />
+        )}
+      </Section>
+
+      <Section title="Cadastrar motorista" hint={`${driversQuery.data?.length ?? 0} cadastrados`}>
+        <DriverForm onRegistered={setLastRegisteredDriverId} />
+      </Section>
+    </div>
+  );
+}
+
+function Section({
+  title,
+  hint,
+  children,
+}: {
+  title: string;
+  hint: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="flex flex-col gap-2">
+      <div className="flex items-baseline justify-between px-1">
+        <h2 className="text-sm font-semibold uppercase tracking-wider text-[var(--color-text-tertiary)]">
+          {title}
+        </h2>
+        <span className="text-xs text-[var(--color-text-tertiary)]">{hint}</span>
+      </div>
+      {children}
+    </section>
+  );
+}

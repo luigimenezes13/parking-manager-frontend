@@ -1,4 +1,4 @@
-import { Activity, Camera, Home, MapPin } from 'lucide-react';
+import { Activity, Camera, Home, MapPin, Users } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import type { ComponentType, SVGProps } from 'react';
 
@@ -15,6 +15,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: '/map', label: 'Mapa', icon: MapPin },
   { to: '/cameras', label: 'Câmeras', icon: Camera },
   { to: '/activity', label: 'Atividade', icon: Activity },
+  { to: '/drivers', label: 'Motoristas', icon: Users },
 ];
 
 export function BottomNavigation() {

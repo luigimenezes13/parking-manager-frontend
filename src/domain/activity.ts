@@ -1,4 +1,5 @@
 export type ActivityType =
+  | 'VEHICLE_REGISTERED'
   | 'VEHICLE_ENTERED'
   | 'SPOT_OCCUPIED'
   | 'SPOT_RELEASED'
@@ -13,6 +14,7 @@ export type ActivityType =
   | 'CAMERA_OFFLINE';
 
 export const ACTIVITY_TYPES: ReadonlyArray<ActivityType> = [
+  'VEHICLE_REGISTERED',
   'VEHICLE_ENTERED',
   'SPOT_OCCUPIED',
   'SPOT_RELEASED',
@@ -70,6 +72,7 @@ export interface ActivityDaySummary {
 }
 
 export const ACTIVITY_TYPE_LABELS: Record<ActivityType, string> = {
+  VEHICLE_REGISTERED: 'Veículo novo registrado',
   VEHICLE_ENTERED: 'Veículo entrou',
   SPOT_OCCUPIED: 'Vaga ocupada',
   SPOT_RELEASED: 'Vaga liberada',

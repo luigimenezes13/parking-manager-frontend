@@ -4,16 +4,22 @@ import type { ParkingLotGateway } from '@/infra/gateways/parking-lot-gateway';
 import type { CameraGateway } from '@/infra/gateways/camera-gateway';
 import type { ActivityGateway } from '@/infra/gateways/activity-gateway';
 import type { ParkingSessionGateway } from '@/infra/gateways/parking-session-gateway';
+import type { DriverGateway } from '@/infra/gateways/driver-gateway';
+import type { VehicleGateway } from '@/infra/gateways/vehicle-gateway';
 import { HttpParkingLotGateway } from '@/infra/gateways/http-parking-lot-gateway';
 import { HttpCameraGateway } from '@/infra/gateways/http-camera-gateway';
 import { HttpActivityGateway } from '@/infra/gateways/http-activity-gateway';
 import { HttpParkingSessionGateway } from '@/infra/gateways/http-parking-session-gateway';
+import { HttpDriverGateway } from '@/infra/gateways/http-driver-gateway';
+import { HttpVehicleGateway } from '@/infra/gateways/http-vehicle-gateway';
 
 interface Gateways {
   parkingLot: ParkingLotGateway;
   camera: CameraGateway;
   activity: ActivityGateway;
   parkingSession: ParkingSessionGateway;
+  driver: DriverGateway;
+  vehicle: VehicleGateway;
   defaultParkingLotId: string;
 }
 
@@ -33,6 +39,8 @@ export function GatewaysProvider({ children }: GatewaysProviderProps) {
       camera: new HttpCameraGateway(),
       activity: new HttpActivityGateway(),
       parkingSession: new HttpParkingSessionGateway(),
+      driver: new HttpDriverGateway(),
+      vehicle: new HttpVehicleGateway(),
       defaultParkingLotId: lotId,
     };
   }, []);
