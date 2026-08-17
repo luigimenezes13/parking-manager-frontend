@@ -1,6 +1,9 @@
 import { useMemo, useState } from 'react';
+import { X } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
 
 import type { ActivityFilters as ActivityFiltersValue } from '@/domain/activity';
+import { Badge } from '@/ui/badge';
 import { Card, CardContent } from '@/ui/card';
 import { Skeleton } from '@/ui/skeleton';
 import { DaySummaryCard } from '@/features/activity/day-summary-card';
@@ -22,6 +25,9 @@ const today = (): string => new Date().toISOString().slice(0, 10);
 
 export function ActivityScreen() {
   const [page, setPage] = useState(1);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const spotId = searchParams.get('spotId') ?? undefined;
+  const spotCode = searchParams.get('spotCode');
   const [filterState, setFilterState] = useState<ActivityFilterState>({
     from: '',
     to: '',
@@ -29,14 +35,20 @@ export function ActivityScreen() {
     plate: '',
   });
 
+  const clearSpotFilter = (): void => {
+    setSearchParams({}, { replace: true });
+    setPage(1);
+  };
+
   const filters: ActivityFiltersValue = useMemo(
     () => ({
       from: filterState.from ? new Date(filterState.from).toISOString() : undefined,
       to: filterState.to ? new Date(filterState.to).toISOString() : undefined,
       types: filterState.types.length > 0 ? filterState.types : undefined,
       plate: filterState.plate.trim() || undefined,
+      spotId,
     }),
-    [filterState],
+    [filterState, spotId],
   );
 
   const summaryQuery = useDaySummary(today());
@@ -57,6 +69,22 @@ export function ActivityScreen() {
         </h2>
         <ActivityLiveFeed events={liveEvents} />
       </section>
+
+      {spotId ? (
+        <div className="flex items-center gap-2 px-1">
+          <Badge variant="secondary" className="flex items-center gap-1.5">
+            Filtrando por vaga {spotCode ?? spotId.slice(0, 8)}
+            <button
+              type="button"
+              aria-label="Remover filtro de vaga"
+              onClick={clearSpotFilter}
+              className="rounded-full hover:opacity-70"
+            >
+              <X className="h-3 w-3" />
+            </button>
+          </Badge>
+        </div>
+      ) : null}
 
       <ActivityFilters
         value={filterState}

@@ -3,14 +3,17 @@ import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import type { ParkingLotGateway } from '@/infra/gateways/parking-lot-gateway';
 import type { CameraGateway } from '@/infra/gateways/camera-gateway';
 import type { ActivityGateway } from '@/infra/gateways/activity-gateway';
+import type { ParkingSessionGateway } from '@/infra/gateways/parking-session-gateway';
 import { HttpParkingLotGateway } from '@/infra/gateways/http-parking-lot-gateway';
 import { HttpCameraGateway } from '@/infra/gateways/http-camera-gateway';
 import { HttpActivityGateway } from '@/infra/gateways/http-activity-gateway';
+import { HttpParkingSessionGateway } from '@/infra/gateways/http-parking-session-gateway';
 
 interface Gateways {
   parkingLot: ParkingLotGateway;
   camera: CameraGateway;
   activity: ActivityGateway;
+  parkingSession: ParkingSessionGateway;
   defaultParkingLotId: string;
 }
 
@@ -29,6 +32,7 @@ export function GatewaysProvider({ children }: GatewaysProviderProps) {
       parkingLot: new HttpParkingLotGateway(),
       camera: new HttpCameraGateway(),
       activity: new HttpActivityGateway(),
+      parkingSession: new HttpParkingSessionGateway(),
       defaultParkingLotId: lotId,
     };
   }, []);

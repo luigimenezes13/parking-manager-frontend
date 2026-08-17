@@ -8,9 +8,11 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@radix-ui/react-dropdown-menu';
+import { useQueryClient } from '@tanstack/react-query';
+
 import type { ActivityEvent } from '@/domain/activity';
 import { Button } from '@/ui/button';
-import { apiPost } from '@/infra/http/api-client';
+import { useGateways } from '@/infra/di/gateways-provider';
 
 interface ActivityRowActionsProps {
   event: ActivityEvent;
@@ -18,16 +20,26 @@ interface ActivityRowActionsProps {
 
 export function ActivityRowActions({ event }: ActivityRowActionsProps) {
   const [busy, setBusy] = useState(false);
+  const { parkingSession } = useGateways();
+  const queryClient = useQueryClient();
 
   if (!event.sessionId) {
     return null;
   }
 
   const sessionId = event.sessionId;
+
+  const refreshQueries = (): void => {
+    void queryClient.invalidateQueries({ queryKey: ['activity-events'], exact: false });
+    void queryClient.invalidateQueries({ queryKey: ['activity-summary'], exact: false });
+    void queryClient.invalidateQueries({ queryKey: ['parking-map'], exact: false });
+  };
+
   const runForceFinish = async () => {
     setBusy(true);
     try {
-      await apiPost(`/parking-sessions/${sessionId}/force-finish`, {});
+      await parkingSession.forceFinish(sessionId);
+      refreshQueries();
       toast.success('Sessão finalizada');
     } catch (error) {
       toast.error('Falha ao finalizar sessão', {
@@ -43,7 +55,8 @@ export function ActivityRowActions({ event }: ActivityRowActionsProps) {
     if (!plate) return;
     setBusy(true);
     try {
-      await apiPost(`/parking-sessions/${sessionId}/force-plate`, { plate });
+      await parkingSession.forcePlate(sessionId, plate);
+      refreshQueries();
       toast.success(`Placa ${plate} associada à sessão`);
     } catch (error) {
       toast.error('Falha ao associar placa', {

@@ -1,7 +1,11 @@
+import { useState } from 'react';
 import { Calendar, Car, ClipboardList, Clock4, KeyRound, ParkingCircle } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
 import type { ParkingLotMapSpot } from '@/domain/parking-lot-map';
+import { useGateways } from '@/infra/di/gateways-provider';
 import { Badge } from '@/ui/badge';
 import { Button } from '@/ui/button';
 import { Separator } from '@/ui/separator';
@@ -33,6 +37,36 @@ export function SpotDetailsModal({ spot, open, onOpenChange }: SpotDetailsModalP
 function SpotBody({ spot, onClose }: { spot: ParkingLotMapSpot; onClose: () => void }) {
   const occupied = spot.status === 'OCCUPIED';
   const session = spot.activeSession;
+  const { parkingSession } = useGateways();
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+  const [releasing, setReleasing] = useState(false);
+
+  const releaseSpot = async () => {
+    if (!session) return;
+    setReleasing(true);
+    try {
+      await parkingSession.forceFinish(session.sessionId);
+      await queryClient.invalidateQueries({ queryKey: ['parking-map'], exact: false });
+      void queryClient.invalidateQueries({ queryKey: ['activity-events'], exact: false });
+      void queryClient.invalidateQueries({ queryKey: ['activity-summary'], exact: false });
+      toast.success(`Vaga ${spot.code} liberada`, {
+        description: 'A sessão foi finalizada manualmente.',
+      });
+      onClose();
+    } catch (error) {
+      toast.error('Falha ao liberar a vaga', {
+        description: error instanceof Error ? error.message : undefined,
+      });
+    } finally {
+      setReleasing(false);
+    }
+  };
+
+  const openSpotHistory = () => {
+    onClose();
+    navigate(`/activity?spotId=${spot.id}&spotCode=${encodeURIComponent(spot.code)}`);
+  };
 
   return (
     <div className="flex flex-col gap-5">
@@ -82,27 +116,20 @@ function SpotBody({ spot, onClose }: { spot: ParkingLotMapSpot; onClose: () => v
       <Separator />
 
       <div className="flex flex-col gap-2 sm:flex-row">
-        {occupied ? (
+        {occupied && session ? (
           <Button
             className="w-full"
             variant="destructive"
+            disabled={releasing}
             onClick={() => {
-              toast.success(`Vaga ${spot.code} marcada como liberada`, {
-                description: 'A próxima detecção da câmera vai confirmar.',
-              });
-              onClose();
+              void releaseSpot();
             }}
           >
-            <KeyRound className="h-4 w-4" /> Liberar vaga manualmente
+            <KeyRound className="h-4 w-4" />
+            {releasing ? 'Liberando…' : 'Liberar vaga manualmente'}
           </Button>
         ) : null}
-        <Button
-          variant="outline"
-          className="w-full"
-          onClick={() => {
-            toast.info('Histórico em breve', { description: 'Esta funcionalidade ainda está em desenvolvimento.' });
-          }}
-        >
+        <Button variant="outline" className="w-full" onClick={openSpotHistory}>
           <ClipboardList className="h-4 w-4" /> Ver histórico
         </Button>
       </div>
