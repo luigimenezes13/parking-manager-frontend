@@ -8,6 +8,7 @@ export type ActivityType =
   | 'SESSION_FINISHED'
   | 'MANUAL_FORCE_FINISH'
   | 'MANUAL_FORCE_PLATE'
+  | 'MANUAL_FORCE_OCCUPY'
   | 'SPOT_MAINTENANCE_ON'
   | 'SPOT_MAINTENANCE_OFF'
   | 'CAMERA_ONLINE'
@@ -23,6 +24,7 @@ export const ACTIVITY_TYPES: ReadonlyArray<ActivityType> = [
   'SESSION_FINISHED',
   'MANUAL_FORCE_FINISH',
   'MANUAL_FORCE_PLATE',
+  'MANUAL_FORCE_OCCUPY',
   'SPOT_MAINTENANCE_ON',
   'SPOT_MAINTENANCE_OFF',
   'CAMERA_ONLINE',
@@ -81,6 +83,7 @@ export const ACTIVITY_TYPE_LABELS: Record<ActivityType, string> = {
   SESSION_FINISHED: 'Sessão encerrada',
   MANUAL_FORCE_FINISH: 'Finalização forçada',
   MANUAL_FORCE_PLATE: 'Placa atribuída manualmente',
+  MANUAL_FORCE_OCCUPY: 'Vaga atribuída manualmente',
   SPOT_MAINTENANCE_ON: 'Vaga em manutenção',
   SPOT_MAINTENANCE_OFF: 'Manutenção encerrada',
   CAMERA_ONLINE: 'Câmera online',

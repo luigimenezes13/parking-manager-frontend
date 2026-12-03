@@ -12,6 +12,8 @@ import { Popover, PopoverAnchor, PopoverContent } from '@/ui/popover';
 import { Separator } from '@/ui/separator';
 import { formatDuration, formatTime } from '@/lib/date';
 import { useGateways } from '@/infra/di/gateways-provider';
+import { ManualSpotAssignment } from '@/features/map/manual-spot-assignment';
+import { messageOf } from '@/features/map/error-message';
 import {
   useUpdateDriverInfo,
   useUpdateVehicleAppearance,
@@ -110,6 +112,7 @@ function SpotBody({ spot, onClose }: { spot: ParkingLotMapSpot; onClose: () => v
             {releasing ? 'Liberando…' : 'Liberar vaga manualmente'}
           </Button>
         ) : null}
+        {spot.status === 'FREE' ? <ManualSpotAssignment spot={spot} onAssigned={onClose} /> : null}
         <Button
           variant="outline"
           onClick={() => {
@@ -325,8 +328,4 @@ function DataRow({
 function emptyToNull(value: string): string | null {
   const trimmed = value.trim();
   return trimmed.length > 0 ? trimmed : null;
-}
-
-function messageOf(error: unknown): string | undefined {
-  return error instanceof Error ? error.message : undefined;
 }

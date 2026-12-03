@@ -9,4 +9,8 @@ export class HttpParkingSessionGateway implements ParkingSessionGateway {
   async forcePlate(sessionId: string, plate: string): Promise<void> {
     await apiPost(`/parking-sessions/${sessionId}/force-plate`, { plate });
   }
+
+  async forceOccupy(spotId: string, plate: string): Promise<void> {
+    await apiPost(`/parking-spots/${spotId}/force-occupy`, { plate });
+  }
 }
